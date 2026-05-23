@@ -1,0 +1,97 @@
+--- PAGE 1 ---
+Project 2
+Industrial Training Kit
+Batch: 2026 | Powered by DecodeLabs
+Full Stack Development
+--- PAGE 2 ---
+W E L C O M E  T O  T H E  T E A M !  🚀
+St ep in t o the r ole of a F ull Stack Dev eloper a t
+DecodeLabs . P r oject 2 is y our in t e gr a tion phase:
+Back end API Dev elopmen t . This tr ack isn ' t about
+" visual flair "—it 's about the applica tion 's br ain.
+Bef or e y ou scale in t o comple x da tabases , y ou
+must mast er the art of building r obust endpoin ts
+and managing the flo w of da ta betw een y our
+fr on t end and the serv er . By completing this
+milest one , y ou ar e pr o ving y ou can bridg e the g ap
+betw een user in t er action and serv er - side
+pr ocessing thr ough pur e API lo gic. Let ’ s design a
+digital engine tha t po w ers y our applica tion with
+absolut e r eliability .
+--- PAGE 3 ---
+Q u a l i f i c a t i o n  C r i t e r i a
+G U I D E L I N E S :
+E A R N  Y O U R  B A D G E  🛡
+R e q u i r e m e n t :  C o m p l e t e  p r o j e c t  2  t o  u n l o c k
+o t h e r  p r o j e c t s  f o r  n e x t  w e e k .
+S t a n d a r d :  A l l  p r o j e c t s  m u s t  b e  v e r i f i e d  f o r
+q u a l i t y .
+M a n d a t o r y :  P r o j e c t  2  i s  t h e  v i t a l  b r i d g e  t o
+p r o f e s s i o n a l  d e v e l o p m e n t  f o r  e v e r y  i n t e r n .
+--- PAGE 4 ---
+ Project 2:
+ Backend API
+Development
+Goal:
+Develop a simple backend API to
+handle application logic.
+Key Requirements:
+• Create API endpoints (GET /
+POST)
+• Handle user input and responses
+• Validate basic data
+Key Skills:
+Backend development, server-
+side logic, API concepts
+
+--- PAGE 5 ---
+DecodeLabs
+--- PAGE 6 ---
+DecodeLabs
+--- PAGE 7 ---
+DecodeLabs
+--- PAGE 8 ---
+DecodeLabs
+--- PAGE 9 ---
+DecodeLabs
+--- PAGE 10 ---
+DecodeLabs
+--- PAGE 11 ---
+DecodeLabs
+--- PAGE 12 ---
+DecodeLabs
+--- PAGE 13 ---
+DecodeLabs
+--- PAGE 14 ---
+DecodeLabs
+--- PAGE 15 ---
+DecodeLabs
+--- PAGE 16 ---
+DecodeLabs
+--- PAGE 17 ---
+DecodeLabs
+--- PAGE 18 ---
+DecodeLabs
+--- PAGE 19 ---
+DecodeLabs
+--- PAGE 20 ---
+C O N C L U S I O N
+C O N C L U S I O N
+T h e  a b s o l u t e  b e s t  w a y  t o  m a s t e r  F u l l  S t a c k  D e v e l o p m e n t
+i s  t h r o u g h  h a n d s - o n  p r a c t i c e ,  n o t  j u s t  t h e o r y .  D o n ' t  j u s t
+a i m  t o  c o m p l e t e  t h e s e  p r o j e c t s ;  t a k e  t h e m  o n e  b y  o n e ,
+e x p e r i m e n t  w i t h  u n i q u e  s o l u t i o n s — l i k e  h a n d l i n g  d i f f e r e n t
+H T T P  s t a t u s  c o d e s  o r  a d d i n g  d a t a  v a l i d a t i o n — a n d  t r e a t
+e v e r y  " 4 0 4 "  o r  " 5 0 0 "  e r r o r  a s  a  l e a r n i n g  o p p o r t u n i t y .  A s
+y o u  b u i l d  t h e s e  m i l e s t o n e s  a t  D e c o d e L a b s ,  y o u  a r e
+c r e a t i n g  a  r e a l - w o r l d  p o r t f o l i o  t h a t  s h o w c a s e s  y o u r  e n d -
+t o - e n d  e n g i n e e r i n g  s k i l l s  t o  f u t u r e  e m p l o y e r s .  Y o u r
+j o u r n e y  t o  b e c o m i n g  a  p r o f e s s i o n a l  d e v e l o p e r  b e g i n s
+r i g h t  h e r e ,  r i g h t  n o w ,  w i t h  t h e  v e r y  f i r s t  A P I  e n d p o i n t  y o u
+d e p l o y  t o d a y .
+--- PAGE 21 ---
+T H A N K  Y O U  
+📞   + 9 1  8 9 3 3 0  0 6 4 0 8
+✉  d e c o d e l a b s . t e c h @ g m a i l . c o m
+🌎  w w w . d e c o d e l a b s . t e c h
+📍  G R E A T E R  L U C K N O W ,  I N D I A  
