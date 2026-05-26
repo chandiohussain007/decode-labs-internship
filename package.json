@@ -1,15 +1,23 @@
 {
-  "name": "task-3-api",
+  "name": "task-3-database-crud",
   "version": "1.0.0",
-  "description": "SQLite CRUD API for Decode Labs internship task 3",
+  "description": "Backend API connected to an SQLite database with dynamic CRUD endpoints",
   "main": "server.js",
   "scripts": {
+    "init-db": "node init-db.js",
     "start": "node server.js",
-    "init-db": "node db.js"
+    "dev": "node --watch server.js"
   },
-  "author": "Decode Labs",
-  "license": "MIT",
+  "keywords": [
+    "express",
+    "sqlite3",
+    "crud",
+    "database"
+  ],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
+    "express": "^4.19.2",
     "sqlite3": "^5.1.7"
   }
 }
