@@ -1,131 +1,159 @@
-// main.js
-(function() {
-  'use strict';
+document.addEventListener('DOMContentLoaded', () => {
 
-  function initMobileMenu() {
-    const navList = document.getElementById('navList');
-    if (!navList) return;
+    /* ==========================================================================
+       Sticky Navigation Scroll Effect
+       ========================================================================== */
+    const navbar = document.getElementById('main-nav');
+    
+    const handleScroll = () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    // Trigger once on load in case the page loads scrolled
+    handleScroll();
 
-    // Avoid duplicate burger button
-    if (document.querySelector('.burger')) return;
+    /* ==========================================================================
+       Mobile Navigation Menu
+       ========================================================================== */
+    const navMenuToggle = document.getElementById('nav-menu-toggle');
+    const navLinksList = document.getElementById('nav-links-list');
+    const navLinks = document.querySelectorAll('.nav-item');
+    
+    if (navMenuToggle && navLinksList) {
+        navMenuToggle.addEventListener('click', () => {
+            navLinksList.classList.toggle('active');
+            navMenuToggle.classList.toggle('open');
+            
+            // Accessible states
+            const isExpanded = navLinksList.classList.contains('active');
+            navMenuToggle.setAttribute('aria-expanded', isExpanded);
+        });
 
-    const nav = document.querySelector('.nav');
-    if (!nav) return;
-
-    // Create hamburger button
-    const burger = document.createElement('button');
-    burger.className = 'burger';
-    burger.setAttribute('aria-label', 'Menu');
-    burger.setAttribute('aria-expanded', 'false');
-    burger.innerHTML = '<span></span><span></span><span></span>';
-    nav.appendChild(burger);
-
-    let isOpen = false;
-
-    function openMenu() {
-      navList.classList.add('open');
-      burger.classList.add('open');
-      burger.setAttribute('aria-expanded', 'true');
-      document.body.classList.add('menu-open');
-      isOpen = true;
+        // Close menu when clicking on any link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinksList.classList.remove('active');
+                navMenuToggle.classList.remove('open');
+                navMenuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
     }
 
-    function closeMenu() {
-      navList.classList.remove('open');
-      burger.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-open');
-      isOpen = false;
-    }
-
-    function toggleMenu(e) {
-      e.stopPropagation();
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    }
-
-    burger.addEventListener('click', toggleMenu);
-
-    // Close drawer when a nav link is clicked
-    const links = navList.querySelectorAll('a');
-    links.forEach(link => {
-      link.addEventListener('click', (e) => {
-        if (window.innerWidth <= 767) {
-          closeMenu();
-        }
-        // Smooth scroll for hash links
-        const href = link.getAttribute('href');
-        if (href && href.startsWith('#') && href !== '#') {
-          e.preventDefault();
-          const target = document.querySelector(href);
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      });
-    });
-
-    // Close drawer on outside click (mobile only)
-    document.addEventListener('click', (e) => {
-      if (window.innerWidth <= 767 && isOpen) {
-        const isClickInsideMenu = navList.contains(e.target);
-        const isClickOnBurger = burger.contains(e.target);
-        if (!isClickInsideMenu && !isClickOnBurger) {
-          closeMenu();
-        }
-      }
-    });
-
-    // Close on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen && window.innerWidth <= 767) {
-        closeMenu();
-      }
-    });
-
-    // Handle resize: if screen becomes desktop, ensure drawer is closed
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 768) {
-        if (isOpen) closeMenu();
-        if (document.body.classList.contains('menu-open')) {
-          document.body.classList.remove('menu-open');
-        }
-      }
-    });
-  }
-
-  // Smooth scroll for all hash links (including those not inside nav)
-  function initSmoothScroll() {
-    const allHashLinks = document.querySelectorAll('a[href^="#"]');
-    allHashLinks.forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const hash = this.getAttribute('href');
-        if (hash === "#" || hash === "") return;
-        const targetElement = document.querySelector(hash);
-        if (targetElement) {
-          e.preventDefault();
-          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          // Close mobile drawer if open (additional safety)
-          if (window.innerWidth <= 767) {
-            const navList = document.getElementById('navList');
-            const burger = document.querySelector('.burger');
-            if (navList && navList.classList.contains('open')) {
-              navList.classList.remove('open');
-              if (burger) burger.classList.remove('open');
-              document.body.classList.remove('menu-open');
-              if (burger) burger.setAttribute('aria-expanded', 'false');
+    /* ==========================================================================
+       Scroll Reveal Animation (Intersection Observer)
+       ========================================================================== */
+    const revealElements = document.querySelectorAll('.reveal');
+    
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active-reveal');
+                // Once it is revealed, we don't need to observe it anymore
+                observer.unobserve(entry.target);
             }
-          }
-        }
-      });
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px' // Trigger slightly before element enters viewport
     });
-  }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    initMobileMenu();
-    initSmoothScroll();
-  });
-})();
+    revealElements.forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // Also apply reveal class to traits cards, section headers, and specimen elements for consistent premium animations
+    const sectionsToAnimate = document.querySelectorAll('.card-trait, .section-header, .specimen-column, .contact-card');
+    sectionsToAnimate.forEach(section => {
+        section.classList.add('reveal');
+        revealObserver.observe(section);
+    });
+
+    /* ==========================================================================
+       Portfolio Grid Filter
+       ========================================================================== */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            // Remove active class from other buttons
+            filterButtons.forEach(button => button.classList.remove('active'));
+            // Add active class to clicked button
+            e.currentTarget.classList.add('active');
+            
+            const filterValue = e.currentTarget.getAttribute('data-filter');
+            
+            portfolioItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                
+                // Add simple fade animation states for filter transition
+                item.style.transition = 'opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+                
+                if (filterValue === 'all' || itemCategory === filterValue) {
+                    item.style.display = 'block';
+                    // Trigger tiny reflow to allow transition to run
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300); // match fade transition
+                }
+            });
+        });
+    });
+
+    /* ==========================================================================
+       Contact Form Submission
+       ========================================================================== */
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    
+    if (contactForm && formSuccess) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get data to mimic backend submission
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Console log simulation (good for fullstack alignment later!)
+            console.log('Sending message:', { name, email, message });
+            
+            // Simple transition loading state
+            const submitBtn = document.getElementById('btn-submit-contact');
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Fade out form
+                contactForm.style.transition = 'opacity 0.4s ease';
+                contactForm.style.opacity = '0';
+                
+                setTimeout(() => {
+                    contactForm.style.display = 'none';
+                    formSuccess.style.display = 'block';
+                    formSuccess.style.opacity = '0';
+                    formSuccess.style.transition = 'opacity 0.4s ease';
+                    
+                    // Fade in success message
+                    setTimeout(() => {
+                        formSuccess.style.opacity = '1';
+                    }, 50);
+                }, 400);
+            }, 1200); // Mimic network request latency
+        });
+    }
+
+});
