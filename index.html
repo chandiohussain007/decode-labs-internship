@@ -1,67 +1,295 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Decode Labs – Full‑Stack Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE FUTURE OF DIGITAL CRAFT | Responsive Interface</title>
+    <!-- Google Fonts: Inter (600, 800) and Open Sans (400, 600). Total Weights: 400, 600, 800 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav container">
-      <a href="#" class="logo">Decode Labs</a>
-      <ul class="nav-list" id="navList">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+
+    <!-- Header / Navigation Bar -->
+    <nav id="main-nav" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-link">
+                <span class="logo-accent">CRAFT</span>&amp;GROUND
+            </a>
+            <button class="nav-toggle" id="nav-menu-toggle" aria-label="Toggle Navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-links" id="nav-links-list">
+                <li><a href="#philosophy" class="nav-item">Philosophy</a></li>
+                <li><a href="#portfolio" class="nav-item">Portfolio</a></li>
+                <li><a href="#specimen" class="nav-item">Specimen</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+        </div>
     </nav>
-  </header>
 
-  <main class="main container">
-    <section class="hero">
-      <h1 class="hero-title">Build the Future with Full‑Stack Mastery</h1>
-      <p class="hero-subtitle">Hands‑on projects, real‑world APIs, and a portfolio that shines.</p>
-      <a href="#" class="btn primary">Get Started</a>
-    </section>
+    <!-- Hero / Header Section -->
+    <header class="hero-section" id="hero-header">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tagline">STABILITY • TRUST • REFINEMENT</span>
+            <h1 class="hero-title">THE FUTURE OF DIGITAL CRAFT</h1>
+            <p class="hero-subtitle">Design is an iterative process that blends precision with empathy.</p>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-primary" id="hero-cta-primary">Explore Portfolio</a>
+                <a href="#contact" class="btn btn-outline" id="hero-cta-secondary">Get In Touch</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scroll-arrow">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </header>
 
-    <section id="features" class="features">
-      <article class="feature-card">
-        <h2>Responsive Design</h2>
-        <p>Mobile‑first layouts that adapt gracefully to any screen, with pixel-perfect precision.</p>
-      </article>
-      <article class="feature-card">
-        <h2>API Development</h2>
-        <p>Robust backend services built with plain Node.js and modern patterns.</p>
-      </article>
-      <article class="feature-card">
-        <h2>Database Integration</h2>
-        <p>SQLite CRUD operations for persistent data & smooth workflows.</p>
-      </article>
-    </section>
+    <!-- Main Content -->
+    <main>
 
-    <section id="about" class="about">
-      <h2>Why Choose Decode Labs?</h2>
-      <p>We combine premium UI aesthetics with practical full‑stack engineering so you can showcase professional‑grade work. Zero friction, modern approach.</p>
-    </section>
+        <!-- Section: Philosophy -->
+        <section id="philosophy" class="philosophy-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">01 /</span>
+                    <h2 class="section-title">Our Philosophy</h2>
+                </div>
+                <div class="philosophy-grid">
+                    <div class="philosophy-text">
+                        <h3>A Shift from Sterile Tech to Warmth &amp; Grounding</h3>
+                        <p>For too long, digital experiences have been cold, clinical, and sterile. We believe in designing interfaces that feel tactile, natural, and deeply human. By balancing structured geometric layouts with organic warmth, we construct digital spaces that evoke stability and trust.</p>
+                        <blockquote class="philosophy-quote">
+                            <p>"Design is an iterative process that blends precision with empathy."</p>
+                        </blockquote>
+                    </div>
+                    <div class="philosophy-cards">
+                        <div class="card card-trait">
+                            <div class="card-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                            <h4>Mocha Mousse</h4>
+                            <p>Bringing stability and earthiness to the structure of virtual interactions.</p>
+                        </div>
+                        <div class="card card-trait">
+                            <div class="card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                            <h4>Ethereal Blue</h4>
+                            <p>Fostering trust and calm through thoughtful visual hierarchy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <div id="contact"></div>
-  </main>
+        <!-- Section: Portfolio -->
+        <section id="portfolio" class="portfolio-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">02 /</span>
+                    <h2 class="section-title">Featured Craft</h2>
+                </div>
+                
+                <!-- Category Filter -->
+                <div class="portfolio-filters" id="filter-container">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="web">Web Design</button>
+                    <button class="filter-btn" data-filter="branding">Branding</button>
+                    <button class="filter-btn" data-filter="tactile">Tactile Interface</button>
+                </div>
 
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>© 2026 Decode Labs – All rights reserved.</p>
-      <ul class="social-list">
-        <li><a href="#">LinkedIn</a></li>
-        <li><a href="#">GitHub</a></li>
-      </ul>
-    </div>
-  </footer>
+                <!-- Grid -->
+                <div class="portfolio-grid" id="portfolio-grid-items">
+                    <!-- Project 1 -->
+                    <div class="portfolio-item reveal" data-category="web">
+                        <div class="portfolio-image-wrapper">
+                            <div class="portfolio-temp-image web-img-1">
+                                <span class="image-label">01 / WEB ARCHITECTURE</span>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="item-category">Web Design</span>
+                            <h4 class="item-title">The Tactile Web Experience</h4>
+                            <p class="item-desc">A fluid desktop interface incorporating natural textures and physical animation curves.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="portfolio-item reveal" data-category="branding">
+                        <div class="portfolio-image-wrapper">
+                            <div class="portfolio-temp-image brand-img-1">
+                                <span class="image-label">02 / BRAND SYSTEMS</span>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="item-category">Branding</span>
+                            <h4 class="item-title">Ethereal Blue Branding</h4>
+                            <p class="item-desc">A comprehensive design system created for a wellness-centered tech ecosystem.</p>
+                        </div>
+                    </div>
 
-  <script src="main.js"></script>
+                    <!-- Project 3 -->
+                    <div class="portfolio-item reveal" data-category="tactile">
+                        <div class="portfolio-image-wrapper">
+                            <div class="portfolio-temp-image tactile-img-1">
+                                <span class="image-label">03 / HUMAN INTERFACES</span>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="item-category">Tactile Interface</span>
+                            <h4 class="item-title">Organic Soundscape Player</h4>
+                            <p class="item-desc">A responsive music streaming app leveraging earthy gradients and soft-shadow controls.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="portfolio-item reveal" data-category="web">
+                        <div class="portfolio-image-wrapper">
+                            <div class="portfolio-temp-image web-img-2">
+                                <span class="image-label">04 / ECOSYSTEM DESIGN</span>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="item-category">Web Design</span>
+                            <h4 class="item-title">Grounded Portfolio Hub</h4>
+                            <p class="item-desc">A minimalist CMS landing page made for architects and spatial creators.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Typography Specimen (Adherence Verification) -->
+        <section id="specimen" class="specimen-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">03 /</span>
+                    <h2 class="section-title">Design Constraints</h2>
+                </div>
+                <div class="specimen-grid">
+                    <div class="specimen-column">
+                        <h3>Color System</h3>
+                        <div class="swatch-list">
+                            <div class="swatch-item">
+                                <div class="swatch-color" style="background-color: #A5856F;"></div>
+                                <div class="swatch-info">
+                                    <strong>Mocha Mousse (#A5856F)</strong>
+                                    <span>Brand Trait: Stability</span>
+                                </div>
+                            </div>
+                            <div class="swatch-item">
+                                <div class="swatch-color" style="background-color: #A0D4E0;"></div>
+                                <div class="swatch-info">
+                                    <strong>Ethereal Blue (#A0D4E0)</strong>
+                                    <span>Brand Trait: Trust</span>
+                                </div>
+                            </div>
+                            <div class="swatch-item">
+                                <div class="swatch-color" style="background-color: #F2F0EA;"></div>
+                                <div class="swatch-info">
+                                    <strong>Moonlit Grey (#F2F0EA)</strong>
+                                    <span>Brand Trait: Refinement</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="specimen-column">
+                        <h3>Typography Specimen</h3>
+                        <div class="typography-card">
+                            <div class="specimen-block">
+                                <span class="specimen-label">Headline Font: Inter (Weights: 600, 800)</span>
+                                <h4 class="font-specimen-title font-weight-800">Aa Bb Cc Dd GhijlmNopqrs TuvWxyz</h4>
+                                <h4 class="font-specimen-title font-weight-600">THE FUTURE OF DIGITAL CRAFT</h4>
+                            </div>
+                            <div class="specimen-block">
+                                <span class="specimen-label">Body Font: Open Sans (Weights: 400, 600)</span>
+                                <p class="font-specimen-body font-weight-400">Aa Bb Cc Dd ChijklmNopqr's TuvWxyz</p>
+                                <p class="font-specimen-body font-weight-600">Aa Bb Sans abchijklmnopqrstuvwxyz</p>
+                                <p class="font-specimen-body font-weight-400 font-italic">"Design is an iterative process that blends precision with empathy."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Contact -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="contact-info-panel">
+                        <h3>Let's craft something meaningful together.</h3>
+                        <p>We are ready to translate warm aesthetics into reliable code. Reach out to discuss design systems, interactive websites, or digital-physical consulting.</p>
+                        <ul class="contact-details">
+                            <li><i class="fa-solid fa-envelope"></i> contact@craftandground.io</li>
+                            <li><i class="fa-solid fa-location-dot"></i> Ethereal Space, Studio 12</li>
+                        </ul>
+                    </div>
+                    <div class="contact-form-panel">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="e.g. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="e.g. john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="How can we craft together?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="btn-submit-contact">Send Message</button>
+                        </form>
+                        <div class="form-success-message" id="form-success">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <h4>Message Sent!</h4>
+                            <p>Thank you for reaching out. We will get back to you shortly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section" id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">CRAFT&amp;GROUND</a>
+                    <p>Blending geometric precision with biological warmth to build a more human digital experience.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="#philosophy">Philosophy</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#specimen">Design Specs</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-socials">
+                    <h5>Connect</h5>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CRAFT&amp;GROUND. All rights reserved. Designed for warmth and stability.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
 </body>
 </html>
