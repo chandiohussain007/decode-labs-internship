@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE FUTURE OF DIGITAL CRAFT | Full-Stack Integration</title>
+    <meta name="description" content="Craft & Ground — A full-stack integrated portfolio with live SQLite backend, dynamic CRUD operations, and real-time API communication.">
+    <!-- Google Fonts: Inter (600, 800) and Open Sans (400, 600). Total Weights: 400, 600, 800 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- =====================================================================
+         Navigation Bar (with live API status badge)
+         ===================================================================== -->
+    <nav id="main-nav" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-link">
+                <span class="logo-accent">CRAFT</span>&GROUND
+            </a>
+
+            <!-- Live API Status Badge -->
+            <div class="api-status-badge" id="api-status-badge">
+                <span class="status-dot" id="status-dot"></span>
+                <span class="status-text" id="status-text">Connecting...</span>
+            </div>
+
+            <button class="nav-toggle" id="nav-menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-links" id="nav-links-list">
+                <li><a href="#philosophy" class="nav-item">Philosophy</a></li>
+                <li><a href="#portfolio" class="nav-item">Portfolio</a></li>
+                <li><a href="#admin" class="nav-item">Admin</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         Hero / Header Section
+         ===================================================================== -->
+    <header class="hero-section" id="hero-header">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tagline">FULL-STACK • INTEGRATED • LIVE DATA</span>
+            <h1 class="hero-title">THE FUTURE OF DIGITAL CRAFT</h1>
+            <p class="hero-subtitle">Frontend and backend unified — live SQLite data flows dynamically into every UI element.</p>
+            <div class="hero-stats" id="hero-stats">
+                <div class="stat-pill" id="stat-projects">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span id="stat-projects-count">—</span> Projects
+                </div>
+                <div class="stat-pill" id="stat-db">
+                    <i class="fa-solid fa-database"></i>
+                    SQLite Live
+                </div>
+                <div class="stat-pill" id="stat-api">
+                    <i class="fa-solid fa-plug"></i>
+                    REST API
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-primary" id="hero-cta-primary">Explore Portfolio</a>
+                <a href="#admin" class="btn btn-outline" id="hero-cta-admin">Open Admin Panel</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scroll-arrow">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         Main Content
+         ===================================================================== -->
+    <main>
+
+        <!-- Section: Philosophy -->
+        <section id="philosophy" class="philosophy-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">01 /</span>
+                    <h2 class="section-title">Our Philosophy</h2>
+                </div>
+                <div class="philosophy-grid">
+                    <div class="philosophy-text">
+                        <h3>A Shift from Sterile Tech to Warmth &amp; Grounding</h3>
+                        <p>For too long, digital experiences have been cold, clinical, and sterile. We believe in designing interfaces that feel tactile, natural, and deeply human. By balancing structured geometric layouts with organic warmth, we construct digital spaces that evoke stability and trust.</p>
+                        <blockquote class="philosophy-quote">
+                            <p>"Design is an iterative process that blends precision with empathy."</p>
+                        </blockquote>
+                    </div>
+                    <div class="philosophy-cards">
+                        <div class="card card-trait">
+                            <div class="card-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                            <h4>Mocha Mousse</h4>
+                            <p>Bringing stability and earthiness to the structure of virtual interactions.</p>
+                        </div>
+                        <div class="card card-trait">
+                            <div class="card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                            <h4>Ethereal Blue</h4>
+                            <p>Fostering trust and calm through thoughtful visual hierarchy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             Section: Portfolio (Live from SQLite API)
+             ===================================================================== -->
+        <section id="portfolio" class="portfolio-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">02 /</span>
+                    <h2 class="section-title">Featured Craft</h2>
+                    <span class="live-tag"><i class="fa-solid fa-circle-dot"></i> LIVE DATABASE</span>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="portfolio-filters" id="filter-container">
+                    <button class="filter-btn active" data-filter="all" id="filter-all">All Projects</button>
+                    <button class="filter-btn" data-filter="web" id="filter-web">Web Design</button>
+                    <button class="filter-btn" data-filter="branding" id="filter-branding">Branding</button>
+                    <button class="filter-btn" data-filter="tactile" id="filter-tactile">Tactile Interface</button>
+                </div>
+
+                <!-- Dynamic Grid (populated by fetch) -->
+                <div class="portfolio-grid" id="portfolio-grid-items">
+                    <div class="loading-state" id="portfolio-loading">
+                        <div class="spinner"></div>
+                        <span>Fetching from SQLite database...</span>
+                    </div>
+                </div>
+
+                <!-- Retry Banner (shown on error) -->
+                <div class="fetch-error-banner" id="fetch-error-banner" style="display:none;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="fetch-error-msg">Could not connect to backend API.</span>
+                    <button class="btn btn-outline btn-sm" id="btn-retry-fetch">Retry</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             Section: Admin Panel (CRUD Operations)
+             ===================================================================== -->
+        <section id="admin" class="admin-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">03 /</span>
+                    <h2 class="section-title">Admin Panel</h2>
+                    <span class="live-tag admin-tag"><i class="fa-solid fa-sliders"></i> CRUD OPERATIONS</span>
+                </div>
+
+                <div class="admin-grid">
+
+                    <!-- Add New Project Card -->
+                    <div class="admin-card" id="admin-add-card">
+                        <div class="admin-card-header">
+                            <i class="fa-solid fa-circle-plus"></i>
+                            <h3>Add New Project</h3>
+                            <span class="admin-subtitle">POST /api/projects</span>
+                        </div>
+                        <form id="add-project-form" class="admin-form" novalidate>
+                            <div class="form-group-admin">
+                                <label for="proj-title">Project Title <span class="required-star">*</span></label>
+                                <input type="text" id="proj-title" name="title" placeholder="e.g. Grounded UI System" required>
+                            </div>
+                            <div class="form-group-admin">
+                                <label for="proj-category">Category <span class="required-star">*</span></label>
+                                <select id="proj-category" name="category" required>
+                                    <option value="">— Select Category —</option>
+                                    <option value="web">Web Design</option>
+                                    <option value="branding">Branding</option>
+                                    <option value="tactile">Tactile Interface</option>
+                                </select>
+                            </div>
+                            <div class="form-group-admin">
+                                <label for="proj-description">Description <span class="required-star">*</span></label>
+                                <textarea id="proj-description" name="description" rows="3" placeholder="Brief description of the project..." required></textarea>
+                            </div>
+                            <div class="admin-form-row">
+                                <div class="form-group-admin">
+                                    <label for="proj-imgclass">Image Style</label>
+                                    <select id="proj-imgclass" name="imgClass">
+                                        <option value="web-img-1">Warm Mocha</option>
+                                        <option value="brand-img-1">Ethereal Blue</option>
+                                        <option value="tactile-img-1">Mocha-Blue Blend</option>
+                                        <option value="web-img-2">Soft Grey</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="admin-form-actions">
+                                <button type="submit" class="btn btn-primary" id="btn-add-project">
+                                    <i class="fa-solid fa-plus"></i> Add to Database
+                                </button>
+                                <span class="admin-response" id="add-project-response"></span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Messages Inbox Card -->
+                    <div class="admin-card" id="admin-messages-card">
+                        <div class="admin-card-header">
+                            <i class="fa-solid fa-inbox"></i>
+                            <h3>Contact Messages</h3>
+                            <span class="admin-subtitle">GET /api/contact</span>
+                        </div>
+                        <div class="messages-list" id="messages-list">
+                            <div class="loading-state-sm" id="messages-loading">
+                                <div class="spinner spinner-sm"></div>
+                                <span>Loading messages...</span>
+                            </div>
+                        </div>
+                        <div class="admin-card-footer">
+                            <button class="btn btn-outline btn-sm" id="btn-refresh-messages">
+                                <i class="fa-solid fa-rotate"></i> Refresh Inbox
+                            </button>
+                            <span class="message-count-badge" id="message-count-badge">0 messages</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Contact -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="contact-info-panel">
+                        <h3>Let's craft something meaningful together.</h3>
+                        <p>We are ready to translate warm aesthetics into reliable code. Reach out to discuss design systems, interactive websites, or digital-physical consulting.</p>
+                        <ul class="contact-details">
+                            <li><i class="fa-solid fa-envelope"></i> contact@craftandground.io</li>
+                            <li><i class="fa-solid fa-location-dot"></i> Ethereal Space, Studio 12</li>
+                            <li><i class="fa-solid fa-database"></i> Messages stored in SQLite</li>
+                        </ul>
+                    </div>
+                    <div class="contact-form-panel">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="e.g. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="e.g. john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="How can we craft together?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="btn-submit-contact">
+                                <i class="fa-solid fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                        <div class="form-success-message" id="form-success">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <h4>Message Saved!</h4>
+                            <p>Your message has been stored in the SQLite database. We will get back to you shortly.</p>
+                            <button class="btn btn-outline btn-sm" id="btn-send-another" style="margin-top:1rem;">Send Another</button>
+                        </div>
+                        <div class="form-error-message" id="form-error">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <h4>Submission Failed</h4>
+                            <p id="form-error-text">Please correct the inputs and try again.</p>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-retry-contact" style="margin-top: 1rem;">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section" id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">CRAFT&amp;GROUND</a>
+                    <p>Blending geometric precision with biological warmth to build a more human digital experience.</p>
+                    <div class="footer-stack-tags">
+                        <span class="stack-tag">Node.js</span>
+                        <span class="stack-tag">Express</span>
+                        <span class="stack-tag">SQLite</span>
+                        <span class="stack-tag">REST API</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h5>Explore</h5>
+                    <ul>
+                        <li><a href="#philosophy">Philosophy</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#admin">Admin Panel</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-socials">
+                    <h5>Connect</h5>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CRAFT&amp;GROUND. Task-4: Full-Stack Integration. Powered by Express + SQLite.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
